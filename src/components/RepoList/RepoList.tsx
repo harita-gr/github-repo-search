@@ -14,7 +14,7 @@ const RepoList = ({ results, loading, error, hasSearched }: RepoListProps) => {
   if (loading) {
     return (
       <ul className="repo-list">
-        {Array.from({ length: 5 }).map((_, i) => (
+        {Array.from({ length: 10 }).map((_, i) => (
           <li key={i} className="repo-skeleton" />
         ))}
       </ul>

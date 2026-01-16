@@ -19,6 +19,15 @@ const languageColors: Record<string, string> = {
 const RepoItem = ({ repo }: RepoItemProps) => {
   const langColor: string = languageColors[repo.language ?? ""] ?? "#9ca3af";
 
+  // Helper to format ISO date strings
+  const formatDate = (isoDate: string): string => {
+    return new Date(isoDate).toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  };
+
   return (
     <li className="repo-card">
       <a
@@ -66,7 +75,7 @@ const RepoItem = ({ repo }: RepoItemProps) => {
 
           <span className="meta-item time">
             <FaClock />
-            {new Date(repo.updated_at).toLocaleDateString()}
+            Updated on {formatDate(repo.updated_at)}
           </span>
         </div>
       </a>

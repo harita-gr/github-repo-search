@@ -10,6 +10,7 @@ function App() {
   const [results, setResults] = useState<GitHubRepo[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [hasSearched, setHasSearched] = useState<boolean>(false);
 
   const [page, setPage] = useState<number>(1);
   const [totalCount, setTotalCount] = useState<number>(0);
@@ -20,6 +21,7 @@ function App() {
     searchQuery: string = query,
     pageNumber: number = page
   ): Promise<void> => {
+    setHasSearched(true);
     setLoading(true);
     setError(null);
 
@@ -69,7 +71,12 @@ function App() {
         loading={loading}
       />
 
-      <RepoList />
+      <RepoList
+        results={results}
+        loading={loading}
+        error={error}
+        hasSearched={hasSearched}
+      />
       <Pagination />
     </div>
   );
