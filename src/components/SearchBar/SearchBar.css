@@ -10,6 +10,7 @@
   margin-bottom: 16px;
 }
 
+/* Search Input */
 .search-input {
   background-color: transparent;
   border: none;
@@ -30,6 +31,7 @@
   color: var(--primary);
 }
 
+/* Search Button */
 .search-button {
   padding: 8px 16px;
   background: var(--primary);

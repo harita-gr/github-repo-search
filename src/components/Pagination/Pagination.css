@@ -6,6 +6,7 @@
   margin: 24px 0;
 }
 
+/* Pagination Navigation Button */
 .nav-btn {
   display: inline-flex;
   align-items: center;
@@ -30,6 +31,7 @@
   cursor: not-allowed;
 }
 
+/* Pagination Page Info */
 .page-info {
   font-size: 14px;
   color: var(--text-muted);
