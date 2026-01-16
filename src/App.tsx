@@ -6,6 +6,8 @@ import RepoList from "./components/RepoList/RepoList";
 import SearchBar from "./components/SearchBar/SearchBar";
 import type { GitHubRepo, GitHubSearchResponse } from "./types/github";
 import Footer from "./components/Footer/Footer";
+import SortSelect from "./components/SortSelect/SortSelect";
+import type { SortOption } from "./types/sort";
 
 function App() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -18,6 +20,8 @@ function App() {
 
   const [page, setPage] = useState<number>(1);
   const [totalCount, setTotalCount] = useState<number>(0);
+
+  const [sortOption, setSortOption] = useState<SortOption>("stars");
 
   const PER_PAGE: number = 10;
   const MAX_RESULTS: number = 1000;
@@ -123,6 +127,8 @@ function App() {
         onSearch={handleSearch}
         loading={loading}
       />
+
+      <SortSelect value={sortOption} onChange={setSortOption} />
 
       {error && <p className="error-message">{error}</p>}
 
