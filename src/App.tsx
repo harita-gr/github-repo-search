@@ -29,17 +29,18 @@ function App() {
   // Fetch repositories from GitHub API
   const fetchRepositories = async (
     searchQuery: string = query,
-    pageNumber: number = page
+    pageNumber: number = page,
+    sort: SortOption = sortOption
   ): Promise<void> => {
     setLoading(true);
     setError(null);
 
     try {
-      const response: Response = await fetch(
-        `https://api.github.com/search/repositories?q=${encodeURIComponent(
-          searchQuery
-        )}&page=${pageNumber}&per_page=${PER_PAGE}`
-      );
+      let url = `https://api.github.com/search/repositories?q=${encodeURIComponent(
+        searchQuery
+      )}&page=${pageNumber}&per_page=${PER_PAGE}&sort=${sort}&order=desc`;
+
+      const response: Response = await fetch(url);
 
       // Handle rate limit exceeded error
       if (response.status === 403) {
@@ -73,6 +74,7 @@ function App() {
     setSearchParams({
       q: query,
       page: "1",
+      sort: sortOption,
     });
 
     // Reset to first page on new search
@@ -86,22 +88,24 @@ function App() {
     setSearchParams({
       q: query,
       page: String(newPage),
+      sort: sortOption,
     });
 
-    fetchRepositories(query, newPage);
+    fetchRepositories(query, newPage, sortOption);
   };
 
   // Fetch repositories when page changes
   useEffect(() => {
     if (!hasSearched) return;
 
-    fetchRepositories(query, page);
+    fetchRepositories(query, page, sortOption);
   }, [page]);
 
   // Initialize from URL parameters on mount
   useEffect(() => {
     const q = searchParams.get("q");
     const pageParam = searchParams.get("page");
+    const sortParam = searchParams.get("sort") as SortOption | null;
 
     if (!q) return;
 
@@ -109,10 +113,25 @@ function App() {
 
     setQuery(q);
     setPage(pageFromUrl);
+    setSortOption(sortParam ?? "stars");
     setHasSearched(true);
 
-    fetchRepositories(q, pageFromUrl);
+    fetchRepositories(q, pageFromUrl, sortParam || "stars");
   }, []);
+
+  useEffect(() => {
+    if (!hasSearched) return;
+
+    setPage(1); // Reset to first page when sort changes
+
+    setSearchParams({
+      q: query,
+      page: "1",
+      sort: sortOption,
+    });
+
+    fetchRepositories(query, 1, sortOption);
+  }, [sortOption]);
 
   const effectiveTotal = Math.min(totalCount, MAX_RESULTS);
   const totalPages = Math.ceil(effectiveTotal / PER_PAGE);

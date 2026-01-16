@@ -15,7 +15,6 @@ const SortSelect = ({ value, onChange }: SortSelectProps) => {
         value={value}
         onChange={(e) => onChange(e.target.value as SortOption)}
       >
-        <option value="name">🔤 Name (A–Z)</option>
         <option value="stars">⭐ Most stars</option>
         <option value="forks">🍴 Most forks (A–Z)</option>
         <option value="updated">🕒 Recently updated</option>

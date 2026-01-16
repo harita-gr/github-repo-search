@@ -1,1 +1,1 @@
-export type SortOption = "stars" | "updated" | "name" | "forks";
+export type SortOption = "stars" | "updated" | "forks";
