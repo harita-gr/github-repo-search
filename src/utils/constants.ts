@@ -17,7 +17,7 @@ export const LANGUAGE_COLORS: Record<string, string> = {
   Java: "#b07219",
   HTML: "#e34c26",
   CSS: "#563d7c",
-  Shell: "#89e051",
+  Shell: "#89e051"
 };
 
 /**

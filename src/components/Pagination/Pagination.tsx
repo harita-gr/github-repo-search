@@ -16,11 +16,7 @@ type PaginationProps = {
   onPageChange: (page: number) => void;
 };
 
-const Pagination = ({
-  currentPage,
-  totalPages,
-  onPageChange,
-}: PaginationProps) => {
+const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) => {
   return (
     <div className="pagination">
       <button

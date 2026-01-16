@@ -42,7 +42,7 @@ function App() {
       setError(null);
 
       try {
-        let url = `https://api.github.com/search/repositories?q=${encodeURIComponent(
+        const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(
           searchQuery
         )}&page=${pageNumber}&per_page=${PER_PAGE}&sort=${sort}&order=desc`;
 
@@ -50,9 +50,7 @@ function App() {
 
         // Handle rate limit exceeded error
         if (response.status === 403) {
-          setError(
-            "GitHub API rate limit exceeded. Please wait and try again."
-          );
+          setError("GitHub API rate limit exceeded. Please wait and try again.");
           return;
         }
 
@@ -65,7 +63,7 @@ function App() {
 
         setResults(data.items);
         setTotalCount(data.total_count);
-      } catch (error: unknown) {
+      } catch {
         setError("Something went wrong. Please try again.");
       } finally {
         setLoading(false);
@@ -126,7 +124,7 @@ function App() {
     setSearchParams({
       q: query,
       page: "1",
-      sort: sortOption,
+      sort: sortOption
     });
 
     fetchRepositories(query, 1, sortOption);
@@ -137,12 +135,7 @@ function App() {
       <h1 className="title">Github Repository Search</h1>
 
       {/* Search Bar */}
-      <SearchBar
-        query={query}
-        onQueryChange={setQuery}
-        onSearch={handleSearch}
-        loading={loading}
-      />
+      <SearchBar query={query} onQueryChange={setQuery} onSearch={handleSearch} loading={loading} />
 
       {/* Sort Select */}
       <SortSelect value={sortOption} onChange={setSortOption} />
@@ -150,9 +143,7 @@ function App() {
       {/* Repository Search Results */}
       {error && <p className="error-message">{error}</p>}
 
-      {hasSearched && !error && !loading && (
-        <h3>Total Results: {totalCount}</h3>
-      )}
+      {hasSearched && !error && !loading && <h3>Total Results: {totalCount}</h3>}
 
       <RepoList results={results} loading={loading} hasSearched={hasSearched} />
 
@@ -168,9 +159,7 @@ function App() {
 
           {/* Show only the first (MAX_RESULTS: 1000) results for better usability */}
           {effectiveTotal < totalCount && (
-            <p className="status-message">
-              Showing first {MAX_RESULTS} results only.
-            </p>
+            <p className="status-message">Showing first {MAX_RESULTS} results only.</p>
           )}
         </>
       )}

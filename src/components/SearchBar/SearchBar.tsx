@@ -19,12 +19,7 @@ type SearchBarProps = {
   loading: boolean;
 };
 
-const SearchBar = ({
-  query,
-  onQueryChange,
-  onSearch,
-  loading,
-}: SearchBarProps) => {
+const SearchBar = ({ query, onQueryChange, onSearch, loading }: SearchBarProps) => {
   return (
     <form
       className="search-bar-container"
@@ -41,11 +36,7 @@ const SearchBar = ({
         placeholder="Search for repositories..."
         onChange={(e) => onQueryChange(e.target.value)}
       />
-      <button
-        className="search-button"
-        type="submit"
-        disabled={!query.trim() || loading}
-      >
+      <button className="search-button" type="submit" disabled={!query.trim() || loading}>
         Search
       </button>
     </form>

@@ -27,32 +27,21 @@ const RepoItem = ({ repo }: RepoItemProps) => {
     return new Date(isoDate).toLocaleDateString(undefined, {
       year: "numeric",
       month: "short",
-      day: "numeric",
+      day: "numeric"
     });
   };
 
   return (
     <li className="repo-card">
-      <a
-        href={repo.html_url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="repo-link"
-      >
+      <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="repo-link">
         {/* Header */}
         <div className="repo-header">
-          <img
-            className="repo-avatar"
-            src={repo.owner.avatar_url}
-            alt={repo.owner.login}
-          />
+          <img className="repo-avatar" src={repo.owner.avatar_url} alt={repo.owner.login} />
           <h3 className="repo-title">{repo.full_name}</h3>
         </div>
 
         {/* Description */}
-        {repo.description && (
-          <p className="repo-description">{repo.description}</p>
-        )}
+        {repo.description && <p className="repo-description">{repo.description}</p>}
 
         {/* Meta */}
         <div className="repo-meta">
@@ -63,10 +52,7 @@ const RepoItem = ({ repo }: RepoItemProps) => {
 
           {repo.language && (
             <span className="meta-item language">
-              <span
-                className="language-dot"
-                style={{ backgroundColor: langColor }}
-              />
+              <span className="language-dot" style={{ backgroundColor: langColor }} />
               {repo.language}
             </span>
           )}

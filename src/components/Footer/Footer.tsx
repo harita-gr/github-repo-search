@@ -11,9 +11,7 @@ import "./Footer.css";
 const Footer = () => {
   return (
     <footer>
-      <p className="copyright">
-        Copyright © {new Date().getFullYear()} Harita Ravindranath
-      </p>
+      <p className="copyright">Copyright © {new Date().getFullYear()} Harita Ravindranath</p>
 
       <div>
         <p>
