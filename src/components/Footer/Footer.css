@@ -1,0 +1,43 @@
+footer {
+  background: linear-gradient(to top, #0b0f14, #0d1117);
+  margin-top: 48px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border-color);
+  backdrop-filter: blur(6px);
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+footer p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+footer div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--primary);
+}
+
+.heart {
+  color: #f85149;
+  margin: 0 4px;
+}

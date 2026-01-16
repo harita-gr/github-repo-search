@@ -5,6 +5,7 @@ import Pagination from "./components/Pagination/Pagination";
 import RepoList from "./components/RepoList/RepoList";
 import SearchBar from "./components/SearchBar/SearchBar";
 import type { GitHubRepo, GitHubSearchResponse } from "./types/github";
+import Footer from "./components/Footer/Footer";
 
 function App() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -148,6 +149,8 @@ function App() {
           )}
         </>
       )}
+
+      <Footer />
     </div>
   );
 }
