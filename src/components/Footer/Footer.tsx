@@ -2,6 +2,12 @@ import { FaGithub, FaHeart } from "react-icons/fa6";
 
 import "./Footer.css";
 
+/**
+ * Footer component for displaying copyright and GitHub link
+ *
+ * @returns Footer component with copyright and GitHub link
+ */
+
 const Footer = () => {
   return (
     <footer>

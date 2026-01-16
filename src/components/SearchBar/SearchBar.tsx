@@ -2,6 +2,16 @@ import { FaSearch } from "react-icons/fa";
 
 import "./SearchBar.css";
 
+/**
+ * SearchBar component for entering search queries.
+ *
+ * @param query - The current search query string
+ * @param onQueryChange - Callback function when the query changes
+ * @param onSearch - Callback function when the search is submitted
+ * @param loading - Indicates if a search is currently in progress
+ *
+ */
+
 type SearchBarProps = {
   query: string;
   onQueryChange: (value: string) => void;

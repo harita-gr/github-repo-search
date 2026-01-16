@@ -2,6 +2,13 @@ import "./SortSelect.css";
 
 import type { SortOption } from "../../types/sort";
 
+/**
+ * Props for the SortSelect component.
+ *
+ * @param value - The current sort option value
+ * @param onChange - Callback function when the sort option changes
+ */
+
 type SortSelectProps = {
   value: SortOption;
   onChange: (value: SortOption) => void;

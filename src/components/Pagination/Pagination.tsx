@@ -2,6 +2,14 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 import "./Pagination.css";
 
+/**
+ * Pagination component for navigating through pages of results.
+ *
+ * @param currentPage - The current active page number
+ * @param totalPages - The total number of pages available
+ * @param onPageChange - Callback function when a page is changed
+ */
+
 type PaginationProps = {
   currentPage: number;
   totalPages: number;

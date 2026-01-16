@@ -5,6 +5,16 @@ import "./RepoItem.css";
 import type { GitHubRepo } from "../../types/github";
 import { LANGUAGE_COLORS } from "../../utils/constants";
 
+/**
+ * Displays a single GitHub repository with metadata:
+ * - Avatar
+ * - Name
+ * - Description
+ * - Stars, Forks, Language, Last updated
+ *
+ * @param repo - The GitHub repository object to display
+ */
+
 type RepoItemProps = {
   repo: GitHubRepo;
 };

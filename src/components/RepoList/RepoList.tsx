@@ -4,6 +4,14 @@ import type { GitHubRepo } from "../../types/github";
 
 import RepoItem from "../RepoItem/RepoItem";
 
+/**
+ * Displays a list of GitHub repositories with loading and empty states.
+ *
+ *  @param results - Array of GitHub repositories to display
+ *  @param loading - Whether the data is currently loading
+ *  @param hasSearched - Whether the user has performed a search
+ */
+
 type RepoListProps = {
   results: GitHubRepo[];
   loading: boolean;
