@@ -5,10 +5,12 @@ export interface GitHubRepo {
   description: string | null;
   stargazers_count: number;
   forks_count: number;
+  language?: string | null;
   owner: {
     login: string;
     avatar_url: string;
   };
+  updated_at: string;
 }
 
 export interface GitHubSearchResponse {
