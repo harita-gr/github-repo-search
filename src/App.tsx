@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Pagination from "./components/Pagination/Pagination";
 import RepoList from "./components/RepoList/RepoList";
@@ -16,16 +16,15 @@ function App() {
   const [totalCount, setTotalCount] = useState<number>(0);
 
   const PER_PAGE: number = 10;
+  const MAX_RESULTS: number = 1000;
 
+  // Fetch repositories from GitHub API
   const fetchRepositories = async (
     searchQuery: string = query,
     pageNumber: number = page
   ): Promise<void> => {
-    setHasSearched(true);
     setLoading(true);
     setError(null);
-
-    console.log("FETCH INITIATED", searchQuery, pageNumber);
 
     try {
       const response: Response = await fetch(
@@ -42,8 +41,6 @@ function App() {
 
       setResults(data.items);
       setTotalCount(data.total_count);
-
-      console.log("FETCH SUCCESS", data.items, data.total_count);
     } catch (error: unknown) {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -55,10 +52,22 @@ function App() {
     // Prevent empty searches
     if (!query.trim()) return;
 
+    setHasSearched(true);
+
     // Reset to first page on new search
     setPage(1);
     fetchRepositories(query, 1);
   };
+
+  // Fetch repositories when page changes
+  useEffect(() => {
+    if (!hasSearched) return;
+
+    fetchRepositories(query, page);
+  }, [page]);
+
+  const effectiveTotal = Math.min(totalCount, MAX_RESULTS);
+  const totalPages = Math.ceil(effectiveTotal / PER_PAGE);
 
   return (
     <div className="App">
@@ -70,14 +79,30 @@ function App() {
         onSearch={handleSearch}
         loading={loading}
       />
-
       <RepoList
         results={results}
         loading={loading}
         error={error}
         hasSearched={hasSearched}
       />
-      <Pagination />
+
+      {results.length > 0 && (
+        <>
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            onPageChange={(newPage) => {
+              if (!loading) setPage(newPage);
+            }}
+          />
+
+          {effectiveTotal < totalCount && (
+            <p className="status-message">
+              Showing first {MAX_RESULTS} results only.
+            </p>
+          )}
+        </>
+      )}
     </div>
   );
 }
