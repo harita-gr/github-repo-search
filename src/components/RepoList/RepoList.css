@@ -58,8 +58,3 @@
   margin-top: 24px;
   color: var(--text-muted);
 }
-
-.error {
-  margin-top: 24px;
-  color: var(--danger);
-}

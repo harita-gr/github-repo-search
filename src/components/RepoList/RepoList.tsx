@@ -5,11 +5,10 @@ import "./RepoList.css";
 type RepoListProps = {
   results: GitHubRepo[];
   loading: boolean;
-  error: string | null;
   hasSearched: boolean;
 };
 
-const RepoList = ({ results, loading, error, hasSearched }: RepoListProps) => {
+const RepoList = ({ results, loading, hasSearched }: RepoListProps) => {
   // Render loading skeletons
   if (loading) {
     return (
@@ -19,11 +18,6 @@ const RepoList = ({ results, loading, error, hasSearched }: RepoListProps) => {
         ))}
       </ul>
     );
-  }
-
-  // Render error message
-  if (error) {
-    return <p className="error">{error}</p>;
   }
 
   // Render empty state

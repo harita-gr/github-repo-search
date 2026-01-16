@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import "./App.css";
 import Pagination from "./components/Pagination/Pagination";
 import RepoList from "./components/RepoList/RepoList";
@@ -6,6 +7,8 @@ import SearchBar from "./components/SearchBar/SearchBar";
 import type { GitHubRepo, GitHubSearchResponse } from "./types/github";
 
 function App() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
   const [query, setQuery] = useState<string>("");
   const [results, setResults] = useState<GitHubRepo[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
@@ -33,6 +36,13 @@ function App() {
         )}&page=${pageNumber}&per_page=${PER_PAGE}`
       );
 
+      // Handle rate limit exceeded error
+      if (response.status === 403) {
+        setError("GitHub API rate limit exceeded. Please wait and try again.");
+        return;
+      }
+
+      // Handle other errors
       if (!response.ok) {
         throw new Error("Failed to fetch repositories.");
       }
@@ -54,9 +64,26 @@ function App() {
 
     setHasSearched(true);
 
+    // Update URL parameters
+    setSearchParams({
+      q: query,
+      page: "1",
+    });
+
     // Reset to first page on new search
     setPage(1);
     fetchRepositories(query, 1);
+  };
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+
+    setSearchParams({
+      q: query,
+      page: String(newPage),
+    });
+
+    fetchRepositories(query, newPage);
   };
 
   // Fetch repositories when page changes
@@ -65,6 +92,22 @@ function App() {
 
     fetchRepositories(query, page);
   }, [page]);
+
+  // Initialize from URL parameters on mount
+  useEffect(() => {
+    const q = searchParams.get("q");
+    const pageParam = searchParams.get("page");
+
+    if (!q) return;
+
+    const pageFromUrl = pageParam ? Number(pageParam) : 1;
+
+    setQuery(q);
+    setPage(pageFromUrl);
+    setHasSearched(true);
+
+    fetchRepositories(q, pageFromUrl);
+  }, []);
 
   const effectiveTotal = Math.min(totalCount, MAX_RESULTS);
   const totalPages = Math.ceil(effectiveTotal / PER_PAGE);
@@ -79,12 +122,14 @@ function App() {
         onSearch={handleSearch}
         loading={loading}
       />
-      <RepoList
-        results={results}
-        loading={loading}
-        error={error}
-        hasSearched={hasSearched}
-      />
+
+      {error && <p className="error-message">{error}</p>}
+
+      {hasSearched && !error && !loading && (
+        <h3>Total Results: {totalCount}</h3>
+      )}
+
+      <RepoList results={results} loading={loading} hasSearched={hasSearched} />
 
       {results.length > 0 && (
         <>
@@ -92,7 +137,7 @@ function App() {
             currentPage={page}
             totalPages={totalPages}
             onPageChange={(newPage) => {
-              if (!loading) setPage(newPage);
+              if (!loading) handlePageChange(newPage);
             }}
           />
 
