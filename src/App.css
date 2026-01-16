@@ -8,3 +8,10 @@
   margin: 0 auto;
   padding: 24px;
 }
+
+.title {
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-align: center;
+}

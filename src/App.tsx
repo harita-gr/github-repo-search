@@ -3,7 +3,7 @@ import "./App.css";
 function App() {
   return (
     <div className="App">
-      <div>Github Repository Search</div>
+      <h1 className="title">Github Repository Search</h1>
     </div>
   );
 }
