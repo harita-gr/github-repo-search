@@ -1,0 +1,86 @@
+.repo-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.repo-card:hover {
+  background: #161b22;
+  transform: translateY(-2px);
+}
+
+.repo-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Header */
+.repo-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.repo-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.repo-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #58a6ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Description */
+.repo-description {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+  line-height: 1.4;
+  line-clamp: 2;
+  padding: 8px 0;
+  overflow: hidden;
+}
+
+/* Meta */
+.repo-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.language-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Fun icons */
+.meta-item.star svg {
+  color: #f2cc60;
+}
+
+.meta-item.fork svg {
+  color: #a371f7;
+}
+
+.meta-item.time svg {
+  color: #7ee787;
+}
