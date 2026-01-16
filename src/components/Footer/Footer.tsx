@@ -14,9 +14,8 @@ const Footer = () => {
           Built with <FaHeart className="heart" /> using GitHub API
         </p>
 
-        {/* FIXME: Add Github Link */}
         <a
-          href="https://github.com"
+          href="https://github.com/harita-gr/github-repo-search"
           target="_blank"
           rel="noopener noreferrer"
           className="footer-link"
