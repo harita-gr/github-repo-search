@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import "./App.css";
@@ -23,76 +23,73 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState<boolean>(false);
 
+  const [sortOption, setSortOption] = useState<SortOption>(DEFAULT_SORT);
+
   const [page, setPage] = useState<number>(1);
   const [totalCount, setTotalCount] = useState<number>(0);
 
-  const [sortOption, setSortOption] = useState<SortOption>(DEFAULT_SORT);
+  const effectiveTotal = Math.min(totalCount, MAX_RESULTS);
+  const totalPages = Math.ceil(effectiveTotal / PER_PAGE);
 
   // Fetch repositories from GitHub API
-  const fetchRepositories = async (
-    searchQuery: string = query,
-    pageNumber: number = page,
-    sort: SortOption = sortOption
-  ): Promise<void> => {
-    setLoading(true);
-    setError(null);
+  const fetchRepositories = useCallback(
+    async (
+      searchQuery: string = query,
+      pageNumber: number = page,
+      sort: SortOption = sortOption
+    ): Promise<void> => {
+      setLoading(true);
+      setError(null);
 
-    try {
-      let url = `https://api.github.com/search/repositories?q=${encodeURIComponent(
-        searchQuery
-      )}&page=${pageNumber}&per_page=${PER_PAGE}&sort=${sort}&order=desc`;
+      try {
+        let url = `https://api.github.com/search/repositories?q=${encodeURIComponent(
+          searchQuery
+        )}&page=${pageNumber}&per_page=${PER_PAGE}&sort=${sort}&order=desc`;
 
-      const response: Response = await fetch(url);
+        const response: Response = await fetch(url);
 
-      // Handle rate limit exceeded error
-      if (response.status === 403) {
-        setError("GitHub API rate limit exceeded. Please wait and try again.");
-        return;
+        // Handle rate limit exceeded error
+        if (response.status === 403) {
+          setError(
+            "GitHub API rate limit exceeded. Please wait and try again."
+          );
+          return;
+        }
+
+        // Handle other errors
+        if (!response.ok) {
+          throw new Error("Failed to fetch repositories.");
+        }
+
+        const data: GitHubSearchResponse = await response.json();
+
+        setResults(data.items);
+        setTotalCount(data.total_count);
+      } catch (error: unknown) {
+        setError("Something went wrong. Please try again.");
+      } finally {
+        setLoading(false);
       }
+    },
+    [query, page, sortOption]
+  );
 
-      // Handle other errors
-      if (!response.ok) {
-        throw new Error("Failed to fetch repositories.");
-      }
-
-      const data: GitHubSearchResponse = await response.json();
-
-      setResults(data.items);
-      setTotalCount(data.total_count);
-    } catch (error: unknown) {
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+  const updateUrlParams = (q: string, p: number, sort: SortOption) => {
+    setSearchParams({ q, page: String(p), sort });
   };
 
   const handleSearch = () => {
-    // Prevent empty searches
-    if (!query.trim()) return;
+    if (!query.trim()) return; // Prevent empty searches
 
     setHasSearched(true);
-
-    // Update URL parameters
-    setSearchParams({
-      q: query,
-      page: "1",
-      sort: sortOption,
-    });
-
-    // Reset to first page on new search
-    setPage(1);
-    fetchRepositories(query, 1);
+    setPage(1); // Reset to first page on new search
+    updateUrlParams(query, 1, sortOption);
+    fetchRepositories(query, 1, sortOption);
   };
 
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
-
-    setSearchParams({
-      q: query,
-      page: String(newPage),
-      sort: sortOption,
-    });
-
+    updateUrlParams(query, newPage, sortOption);
     fetchRepositories(query, newPage, sortOption);
   };
 
@@ -135,13 +132,11 @@ function App() {
     fetchRepositories(query, 1, sortOption);
   }, [sortOption]);
 
-  const effectiveTotal = Math.min(totalCount, MAX_RESULTS);
-  const totalPages = Math.ceil(effectiveTotal / PER_PAGE);
-
   return (
     <div className="App">
       <h1 className="title">Github Repository Search</h1>
 
+      {/* Search Bar */}
       <SearchBar
         query={query}
         onQueryChange={setQuery}
@@ -149,8 +144,10 @@ function App() {
         loading={loading}
       />
 
+      {/* Sort Select */}
       <SortSelect value={sortOption} onChange={setSortOption} />
 
+      {/* Repository Search Results */}
       {error && <p className="error-message">{error}</p>}
 
       {hasSearched && !error && !loading && (
@@ -169,6 +166,7 @@ function App() {
             }}
           />
 
+          {/* Show only the first (MAX_RESULTS: 1000) results for better usability */}
           {effectiveTotal < totalCount && (
             <p className="status-message">
               Showing first {MAX_RESULTS} results only.
@@ -177,6 +175,7 @@ function App() {
         </>
       )}
 
+      {/* Footer */}
       <Footer />
     </div>
   );
