@@ -3,23 +3,14 @@ import { FaStar, FaCodeBranch, FaClock } from "react-icons/fa";
 import "./RepoItem.css";
 
 import type { GitHubRepo } from "../../types/github";
+import { LANGUAGE_COLORS } from "../../utils/constants";
 
 type RepoItemProps = {
   repo: GitHubRepo;
 };
 
-const languageColors: Record<string, string> = {
-  JavaScript: "#f1e05a",
-  TypeScript: "#3178c6",
-  Python: "#3572A5",
-  Java: "#b07219",
-  HTML: "#e34c26",
-  CSS: "#563d7c",
-  Shell: "#89e051",
-};
-
 const RepoItem = ({ repo }: RepoItemProps) => {
-  const langColor: string = languageColors[repo.language ?? ""] ?? "#9ca3af";
+  const langColor: string = LANGUAGE_COLORS[repo.language ?? ""] ?? "#9ca3af";
 
   // Helper to format ISO date strings
   const formatDate = (isoDate: string): string => {

@@ -12,6 +12,8 @@ import SortSelect from "./components/SortSelect/SortSelect";
 import type { GitHubRepo, GitHubSearchResponse } from "./types/github";
 import type { SortOption } from "./types/sort";
 
+import { PER_PAGE, MAX_RESULTS, DEFAULT_SORT } from "./utils/constants";
+
 function App() {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -24,10 +26,7 @@ function App() {
   const [page, setPage] = useState<number>(1);
   const [totalCount, setTotalCount] = useState<number>(0);
 
-  const [sortOption, setSortOption] = useState<SortOption>("stars");
-
-  const PER_PAGE: number = 10;
-  const MAX_RESULTS: number = 1000;
+  const [sortOption, setSortOption] = useState<SortOption>(DEFAULT_SORT);
 
   // Fetch repositories from GitHub API
   const fetchRepositories = async (
@@ -116,10 +115,10 @@ function App() {
 
     setQuery(q);
     setPage(pageFromUrl);
-    setSortOption(sortParam ?? "stars");
+    setSortOption(sortParam ?? DEFAULT_SORT);
     setHasSearched(true);
 
-    fetchRepositories(q, pageFromUrl, sortParam || "stars");
+    fetchRepositories(q, pageFromUrl, sortParam || DEFAULT_SORT);
   }, []);
 
   useEffect(() => {
