@@ -1,6 +1,8 @@
 import { FaStar, FaCodeBranch, FaClock } from "react-icons/fa";
-import type { GitHubRepo } from "../../types/github";
+
 import "./RepoItem.css";
+
+import type { GitHubRepo } from "../../types/github";
 
 type RepoItemProps = {
   repo: GitHubRepo;

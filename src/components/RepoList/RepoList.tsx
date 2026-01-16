@@ -1,6 +1,8 @@
-import type { GitHubRepo } from "../../types/github";
-import RepoItem from "../RepoItem/RepoItem";
 import "./RepoList.css";
+
+import type { GitHubRepo } from "../../types/github";
+
+import RepoItem from "../RepoItem/RepoItem";
 
 type RepoListProps = {
   results: GitHubRepo[];

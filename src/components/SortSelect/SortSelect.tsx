@@ -1,5 +1,6 @@
-import type { SortOption } from "../../types/sort";
 import "./SortSelect.css";
+
+import type { SortOption } from "../../types/sort";
 
 type SortSelectProps = {
   value: SortOption;

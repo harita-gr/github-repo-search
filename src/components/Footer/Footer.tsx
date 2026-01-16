@@ -1,4 +1,5 @@
 import { FaGithub, FaHeart } from "react-icons/fa6";
+
 import "./Footer.css";
 
 const Footer = () => {

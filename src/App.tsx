@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
+
 import "./App.css";
+
+import Footer from "./components/Footer/Footer";
 import Pagination from "./components/Pagination/Pagination";
 import RepoList from "./components/RepoList/RepoList";
 import SearchBar from "./components/SearchBar/SearchBar";
-import type { GitHubRepo, GitHubSearchResponse } from "./types/github";
-import Footer from "./components/Footer/Footer";
 import SortSelect from "./components/SortSelect/SortSelect";
+
+import type { GitHubRepo, GitHubSearchResponse } from "./types/github";
 import type { SortOption } from "./types/sort";
 
 function App() {
