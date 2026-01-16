@@ -1,73 +1,73 @@
-# React + TypeScript + Vite
+# GitHub Repository Search App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript application to search GitHub repositories with pagination and sorting.
+Check out the live demo [here](https://github-repository-search-sort.netlify.app/).
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Search GitHub repositories by keyword.
+- Pagination (10 results per page). Total Results limited to 1000 maximum.
+- Sort by stars, forks or recently updated.
+- Displays:
+  - Repository details: Name, description, owner avatar
+  - Meta information: Stars, forks, language, last updated
+- URL parameters reflect query and page for sharable links
+- Fully responsive and styled with CSS
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React (Vite) + TypeScript + CSS
+- **API & Data:** Fetch API – GitHub REST API integration
+- **Code Quality & Formatting:** ESLint + Prettier
+- **Deploy:** Netlify
 
-## Expanding the ESLint configuration
+## Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Clone the repository:
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname
-      }
-      // other options...
-    }
-  }
-]);
+```
+git clone https://github.com/harita-gr/github-repo-search.git
+cd github-repo-search
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Install dependencies:
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
-
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname
-      }
-      // other options...
-    }
-  }
-]);
 ```
+npm install
+```
+
+3. Start the development server:
+
+```
+npm run dev
+```
+
+4. Open in browser: http://localhost:5173
+
+## Scripts
+
+- `npm run dev` – Start development server
+- `npm run lint` – Check code quality and formatting
+- `npm run format` – Run Prettier formatting manually
+- `npm run build` - Compiles and bundles the app for production deployment.
+
+## Project Structure
+
+```
+src/
+├── components/       # UI components (RepoItem, RepoList, SearchBar, SortSelect, Pagination)
+├── types/            # TypeScript type definitions
+├── utils/            # Helper functions (e.g., date formatting)
+├── constants/        # Constants like PER_PAGE, language colors
+└── App.tsx           # Main app entry point
+```
+
+## Notes
+
+- **Search result limit:** Limited to the first 1000 repositories to keep the results meaningful, since GitHub can return thousands of matches.
+
+## Future Improvements
+
+- Add caching to reduce repeated API requests
+- Add dark/light theme toggle
+- Add unit tests with React Testing Library
